@@ -56,11 +56,33 @@ ggplot2::ggsave(filename = file.path("figures", "Koror_comp.png"),
   )
 ```
 
-## Beyond `plot_annual_composition`
+## Customising `plot_annual_composition` palettes
 
-How to make custom plots...
+If we want to control the colours to match an existing graph or colour scheme, we can define a palette for graphing to change the colours represented here. This can be done by specifying a palette and then adding it to existing plots.
 
 ```{r plot-comps3, message = FALSE, warning = FALSE, eval=FALSE}
+plot_composition_koror_custom <- plot_annual_composition(1874, depth = "none") +
+  scale_fill_manual(values = c(
+    "hard coral" = "#D72000FF",
+    "soft coral" = "#FFAD0AFF",
+    "macroalgae" = "#132157FF",
+    "turf algae" = "#1BB6AFFF",
+    "crustose coralline algae" = "#9093A2FF",
+    "other" = "#9093A2FF"
+  ))
+
+# Save plot to the figure folder, creating it if needed
+dir.create("figures", showWarnings = FALSE, recursive = TRUE)
+ggplot2::ggsave(filename = file.path("figures", "Koror_comp.png"),
+    plot = plot_composition_koror$plot,
+    width = 8, height = 6, dpi = 300
+  )
+```
+
+## Beyond `plot_annual_composition`
+
+In certain cases, we might want a specific version of the composition, with several key groups. 
+```{r plot-comps4, message = FALSE, warning = FALSE, eval=FALSE}
 
 
 ```

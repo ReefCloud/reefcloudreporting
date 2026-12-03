@@ -1,10 +1,11 @@
 # =============================================================
 # File: select_palette.R
-# Description: Helper function to select palettes based on input
+# Description: Helper function to select palettes based on inputs
 # Author: Samuel Chan
 # Date: 2026-01-07
 # Dependencies: ggplot2
 # =============================================================
+
 #' Select a palette by benthic group and domain
 #'
 #' Convenience helper to retrieve a named palette vector for use with

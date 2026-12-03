@@ -1,7 +1,7 @@
 # =============================================================
 # File: plot_annual_composition.R
 # Description: Generates a stacked barplot of benthic cover per year for a
-#              specified tier id, and depth using ReefCloud Public Dashboard data.
+#              tier id and depth using data from ReefCloud Public Dashboard
 # Author: Samuel Chan
 # Date: 2026-03-02
 # Dependencies: ggplot2, dplyr, forcats, stringr, sf

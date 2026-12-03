@@ -8,7 +8,7 @@
 #' Generate and Save Temporal Cover Plot
 #'
 #' Creates a temporal plot of benthic cover trends for a specified region
-#' and cover type using modelled ReefCloud outputs.
+#' and cover type from modelled ReefCloud outputs.
 #'
 #' @param tier_id Character. Unique identifier for the region/tier.
 #' @param cover_type Character. Benthic group to plot. One of
