@@ -13,7 +13,7 @@ validate_bbox(bbox)
 TRUE if valid, otherwise throws an error.
 }
 \description{
-Ensures that the bounding box contains valid numeric coordinates and correct names.
+Ensures that the bounding box contains valid numeric coordinates.
 }
 \examples{
 # Example 1: Valid bbox

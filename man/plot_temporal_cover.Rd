@@ -23,7 +23,7 @@ A list containing:
 }
 \description{
 Creates a temporal plot of benthic cover trends for a specified region
-and cover type using modelled ReefCloud outputs.
+and cover type from modelled ReefCloud outputs.
 }
 \examples{
 \dontrun{

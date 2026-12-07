@@ -60,7 +60,7 @@ groupcode.pal
 }
 \description{
 Named colour palettes used for plotting benthic cover categories and
-benthic group classifications in ReefCloud reporting outputs.
+benthic group classifications in ReefCloud reporting functions
 
 The palettes are keyed to either:
 \itemize{

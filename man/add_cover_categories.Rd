@@ -36,7 +36,7 @@ The input data frame with two additional ordered factor columns:
 \description{
 Classifies benthic cover values from a specified numeric column into:
 \itemize{
-\item A human-readable proportion range column: \code{cover_prop}
+\item A proportion range column: \code{cover_prop}
 \item An ordinal category column: \code{cover_cat} with levels \code{A} (highest) to \code{D} (lowest)
 }
 }
