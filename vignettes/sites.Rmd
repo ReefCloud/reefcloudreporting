@@ -13,3 +13,127 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 ```
+
+Site-level data exploration is usually the start for any initial analysis. Looking at site-level data can give an idea of areas that may be similar in cover or patterns or sites that may differ. The ReefCloud Public Dashboard provides a series of data for the different *Tier IDs* based on the different regions, which can be used to query the ReefCloud API for data. 
+
+```{r setup, message = FALSE, warning = FALSE, eval=FALSE}
+# Load packages
+library(reefcloudreporting) # remotes::install_github("ReefCloud/reefcloudreporting", force = TRUE)
+library(dplyr)
+library(ggplot2)
+```
+
+## Accessing the data using `get_site_summary`
+
+The function `get_site_summary` allows for site-level information to be extracted from the Public Dashboard for a specified *Tier ID*. This data set contains a few columns of different metadata, including id, name, country, local region and other geographical data.
+
+```{r get-site-summary, message = FALSE, warning = FALSE, eval=FALSE}
+all_sites <- get_site_summary(1705)
+head(all_sites)
+```
+
+## Plotting using `plot_site_cover`
+
+The easiest way to access the sites `Hard Coral` cover plot is through the `plot_site_cover` function. The default settings allow for the plot to be created with just the *Tier ID*, though we can specify the cover type to be clear. The plot shows sites by descending cover, with a dotted line at 30% cover. Sites are also coloured by the categories.
+
+```{r plot-siteshc, message = FALSE, warning = FALSE, eval=FALSE}
+plot_site_hc <- plot_site_cover(1705, cover_type = "hard coral")
+plot_site_hc$plot
+
+# Save plot to the figure folder, creating it if needed
+dir.create("figures", showWarnings = FALSE, recursive = TRUE)
+ggplot2::ggsave(filename = file.path("figures", "Palau_hc_sites.png"),
+    plot = plot_site_hc$plot,
+    width = 8, height = 6, dpi = 300
+  )
+```
+
+<figure style="text-align: center">
+  <img src="figures/Palau_hc_sites.png" width="100%">
+  <figcaption>Figure 1: Example dot plot with quartiles showing the hard coral cover across sites in Palau. </figcaption>
+</figure>
+
+## Defining `plot_site_cover` to specify benthic cover
+
+With the `plot_site_cover`, aside from the *Tier ID* field, the `cover_type` field can also be specified based on the existing group codes on ReefCloud. Here, we use the *macroalgae* cover type to plot the trends for macroalgae cover. 
+
+```{r plot-sitesma, message = FALSE, warning = FALSE, eval=FALSE}
+plot_site_ma <- plot_site_cover(1705, cover_type = "macroalgae")
+plot_site_ma$plot
+
+# Save plot to the figure folder, creating it if needed
+dir.create("figures", showWarnings = FALSE, recursive = TRUE)
+ggplot2::ggsave(filename = file.path("figures", "Palau_ma_sites.png"),
+    plot = plot_site_ma$plot,
+    width = 8, height = 6, dpi = 300
+  )
+```
+
+<figure style="text-align: center">
+  <img src="figures/Palau_ma_sites.png" width="100%">
+  <figcaption>Figure 2: Example dot plot with quartiles showing the macroalgae cover across sites in Palau. </figcaption>
+</figure>
+
+## Beyond `plot_site_cover`
+
+For further customization of the figures, the `plot_site_cover` function may not be enough. While the function creates both a figure and a data frame, what can be specified with this function may not be enough for more custom plots. We can go back to the `plot_site_cover` function to extract the summarised dataframe to produce some more specific plots. For example, we can only select the inner reef sites and then plot them by name order instead of descending cover.
+
+```{r plot-sitescustom, message = FALSE, warning = FALSE, eval=FALSE}
+plot_site_hc <- plot_site_cover(1705, cover_type = "hard coral")
+list(plot_site_hc)
+
+df_inner_hc <- plot_site_hc$df.sum |>
+  filter(local_region == "Inner reef") 
+
+plot_inner_sites <- df_inner_hc |>
+  ggplot(
+    aes(
+      x = site_name,
+      y = median,
+      ymin = low,
+      ymax = high,
+      colour = cover_cat
+    )
+  ) +
+  geom_pointrange(linewidth = 0.8) +
+  scale_colour_manual(
+    name = "Cover Category",
+    values = c(
+      "A" = "#00734D",
+      "B" = "#F0C918",
+      "C" = "#F47721",
+      "D" = "#ED1C24"
+    )
+  ) +
+  scale_y_continuous(
+    name = "Hard Coral Cover (%)",
+    limits = c(0, 100)
+  ) +
+  scale_x_discrete(
+    name = "Sites"
+  ) +
+  theme_bw() + 
+  labs(title = "Coral Reef Cover for Inner Reef sites in Palau",
+      subtitle = "Hard Coral cover data for reefs in 2024"
+     ) 
+  theme(
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    )
+  )
+
+# Save plot to the figure folder, creating it if needed
+dir.create("figures", showWarnings = FALSE, recursive = TRUE)
+ggplot2::ggsave(filename = file.path("figures", "Palau_inner_sites.png"),
+    plot = plot_inner_sites,
+    width = 8, height = 6, dpi = 300
+  )
+```
+
+<figure style="text-align: center">
+  <img src="figures/Palau_inner_sites.png" width="100%">
+  <figcaption>Figure 3: Example customised dot plot with quartiles showing the hard coral cover across Inner reef sites in Palau with custom colour palette. </figcaption>
+</figure>

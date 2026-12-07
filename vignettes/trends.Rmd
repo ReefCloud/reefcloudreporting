@@ -53,7 +53,6 @@ ggplot2::ggsave(filename = file.path("figures", "Palau_hc_trend.png"),
   <figcaption>Figure 1: Example trends plot showing the hard coral trend in Palau. </figcaption>
 </figure>
 
-
 ## Defining `plot_temporal_cover` to specify benthic cover
 
 With the `plot_temporal_cover`, aside from the *Tier ID* field, the `cover_type` field can also be specified based on the existing group codes on ReefCloud. Here, we use the *macroalgae* cover type to plot the trends for macroalgae cover. Within the function, we also use the data frame to extract the maximum value of the macroalgae cover. We then add a few specifications over the plot to constrain the years to 2016 to 2024 and add a horizontal line to show the historical maximum macroalgae cover.

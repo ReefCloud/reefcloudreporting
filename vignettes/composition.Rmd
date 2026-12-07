@@ -104,7 +104,7 @@ plot_composition_koror <- plot_annual_composition(1874, depth = "none")
 
 list(plot_composition_koror) # Function creates a plot and dataframe
 
-df_comp_koror <- plot_composition_koror$df.sum |> 
+ |> |> |> |> |> |> |> |>  |> 
   mutate(
     group = case_when(
       group %in% c("hard coral", "soft coral") ~ "coral",
