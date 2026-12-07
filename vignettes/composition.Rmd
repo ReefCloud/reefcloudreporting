@@ -56,13 +56,23 @@ ggplot2::ggsave(filename = file.path("figures", "Koror_comp.png"),
   )
 ```
 
+<figure style="text-align: center">
+  <img src="figures/Koror_comp.png" width="70%">
+  <figcaption>Figure 1. Example barchart showing the composition of benthic groups in the Koror subregion of Palau. </figcaption>
+</figure>
+
 ## Customising `plot_annual_composition` palettes
 
 If we want to control the colours to match an existing graph or colour scheme, we can define a palette for graphing to change the colours represented here. This can be done by specifying a palette and then adding it to existing plots.
 
 ```{r plot-comps3, message = FALSE, warning = FALSE, eval=FALSE}
-plot_composition_koror_custom <- plot_annual_composition(1874, depth = "none") +
-  scale_fill_manual(values = c(
+plot_composition_koror <- plot_annual_composition(1874, depth = "none") 
+
+list(plot_composition_koror) # Function creates a plot and dataframe
+
+plot_composition_koror_cust <- plot_composition_koror$plot + # Select plot to change colours 
+  scale_fill_manual(name = "Benthic Group",
+                    values = c(
     "hard coral" = "#D72000FF",
     "soft coral" = "#FFAD0AFF",
     "macroalgae" = "#132157FF",
@@ -73,17 +83,82 @@ plot_composition_koror_custom <- plot_annual_composition(1874, depth = "none") +
 
 # Save plot to the figure folder, creating it if needed
 dir.create("figures", showWarnings = FALSE, recursive = TRUE)
-ggplot2::ggsave(filename = file.path("figures", "Koror_comp.png"),
-    plot = plot_composition_koror$plot,
+ggplot2::ggsave(filename = file.path("figures", "Koror_comp_cust.png"),
+    plot = plot_composition_koror_cust,
     width = 8, height = 6, dpi = 300
   )
 ```
 
+<figure style="text-align: center">
+  <img src="figures/Koror_comp_cust.png" width="70%">
+  <figcaption>Figure 2. Example barchart showing the composition of benthic groups in the Koror subregion of Palau with customised colours. </figcaption>
+</figure>
+
+
 ## Beyond `plot_annual_composition`
 
-In certain cases, we might want a specific version of the composition, with several key groups. 
+In certain cases, we might want a specific version of the composition, with several key groups. We can still use the function to access the dataframe and then customise the plot accordingly. Here, we group live coral cover using hard and soft coral, as well as the different algae together for a simplified plot.
+
 ```{r plot-comps4, message = FALSE, warning = FALSE, eval=FALSE}
+plot_composition_koror <- plot_annual_composition(1874, depth = "none") 
 
+list(plot_composition_koror) # Function creates a plot and dataframe
 
+df_comp_koror <- plot_composition_koror$df.sum |> 
+  mutate(
+    group = case_when(
+      group %in% c("hard coral", "soft coral") ~ "coral",
+      group %in% c(
+        "macroalgae",
+        "turf algae",
+        "crustose coralline algae"
+      ) ~ "algae",
+      TRUE ~ "others"
+    )) |> 
+  group_by(tier,
+    year,
+    depth,
+    group) |> 
+  summarise(cover = sum(plotting_cover))
+
+plot_composition_simple <- ggplot(
+  df_comp_koror,
+  aes(
+    x = factor(year),
+    y = cover,
+    fill = group
+  )
+) +
+  geom_col(position = "fill") +
+  coord_flip() +
+  scale_y_continuous(
+    labels = scales::percent_format()
+  ) +
+  labs(
+    x = "Year",
+    y = "Relative Cover (%)",
+    fill = "Benthic Group"
+  ) +
+  theme_bw() + 
+  labs(title = "Coral Reef Composition for Koror",
+      subtitle = "Annual compositional data for reefs in between 2013 to 2024"
+     ) +
+  scale_fill_manual(name = "Benthic Group",
+                    values = c(
+    "coral" = "#D72000FF",
+    "algae" = "#1BB6AFFF",
+    "others" = "#9093A2FF"
+  ))
+
+# Save plot to the figure folder, creating it if needed
+dir.create("figures", showWarnings = FALSE, recursive = TRUE)
+ggplot2::ggsave(filename = file.path("figures", "Koror_comp_simple.png"),
+    plot = plot_composition_simple,
+    width = 8, height = 6, dpi = 300
+  )
 ```
 
+<figure style="text-align: center">
+  <img src="figures/Koror_comp_simp.png" width="70%">
+  <figcaption>Figure 3. Example barchart showing the composition of benthic groups based on custom categories in the Koror subregion of Palau with customised colours. </figcaption>
+</figure>
