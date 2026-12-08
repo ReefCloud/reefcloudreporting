@@ -34,6 +34,44 @@
 
 plot_site_cover <- function(tier_id, year = NULL, cover_type = "hard coral", depth = "shallow") {
 
+  # Validate tier_id
+  if (length(tier_id) != 1) {
+    stop("tier_id must be a single value.", call. = FALSE)
+  }
+
+  # Validate depth
+  valid_depths <- c("shallow", "deep", "none")
+
+  if (!depth %in% valid_depths) {
+    stop(
+      sprintf(
+        "depth must be one of: %s.",
+        paste(valid_depths, collapse = ", ")
+      ),
+      call. = FALSE
+    )
+  }
+
+  # Validate cover type
+  valid_cover_types <- c(
+    "hard coral",
+    "soft coral",
+    "macroalgae",
+    "turf algae",
+    "crustose coralline algae",
+    "other"
+  )
+
+  if (!cover_type %in% valid_cover_types) {
+    stop(
+      sprintf(
+        "cover_type must be one of: %s.",
+        paste(valid_cover_types, collapse = ", ")
+      ),
+      call. = FALSE
+    )
+  }
+
   # Retrieve regional summary
   info <- get_regional_summary(tier_id)
 
@@ -59,48 +97,55 @@ plot_site_cover <- function(tier_id, year = NULL, cover_type = "hard coral", dep
 
   # Define palette
   palette <- if (cover_type == "hard coral") {
-    hc.pal_prop
+    hc.pal_cat
   } else if (cover_type == "macroalgae") {
-    ma.pal_prop
+    ma.pal_cat
   } else if (cover_type == "soft coral") {
-    sc.pal_prop
+    sc.pal_cat
   } else {
     c("A" = "#00734D", "B" = "#F0C918", "C" = "#F47721", "D" = "#ED1C24") # fallback
   }
 
   # Generate plot
   plot <- xdf |>
-    mutate(
+    dplyr::mutate(
       site_name = forcats::fct_reorder(site_name, desc(median)),
       cover_prop = factor(cover_prop, levels = c("A", "B", "C", "D"))
     ) |>
-    ggplot(aes(
+    ggplot2::ggplot(ggplot2::aes(
       x = site_name,
       y = median,
       ymin = low,
       ymax = high,
       colour = cover_cat
     )) +
-    geom_pointrange() +
-    geom_hline(
+    ggplot2::geom_pointrange() +
+    ggplot2::geom_hline(
       yintercept = 30,
       colour = palette[2],
       linetype = 2
     ) +
-    scale_color_manual(
+    ggplot2::scale_color_manual(
       name = "Cover Proportion",
       values = palette
     ) +
-    scale_y_continuous(
+    ggplot2::scale_y_continuous(
       name = "Cover (%)",
       limits = c(0, 100)
     ) +
-    scale_x_discrete(name = "Sites") +
-    theme_minimal() +
-    theme(
-      panel.grid.major = element_blank(),
-      panel.grid.minor = element_blank(),
-      axis.text.x = element_text(angle = 45, hjust = 1)
+    ggplot2::scale_x_discrete(name = "Sites") +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(
+      panel.grid.major = ggplot2::element_blank(),
+      panel.grid.minor = ggplot2::element_blank(),
+      axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
+    ) +
+    ggplot2::labs(
+      title = paste("Site-level cover for ", info$region_name),
+      subtitle = sprintf("%s data for reefs in Depth: %s, Year: %s",
+                         stringr::str_to_title(cover_type),
+                         stringr::str_to_title(depth),
+                         stringr::str_to_title(year))
     )
 
   return(list(

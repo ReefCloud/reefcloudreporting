@@ -38,6 +38,11 @@ ggplot2::ggsave(filename = file.path("figures", "Ngerchong_shallow_comp.png"),
   )
 ```
 
+<figure style="text-align: center">
+  <img src="figures/Ngerchong_shallow_comp.png" width="70%">
+  <figcaption>Figure 1. Example barchart showing the composition of benthic groups in shallow reefs of Ngerchong. </figcaption>
+</figure>
+
 ## Defining `plot_annual_composition` to specify depths
 
 The default settings of `plot_annual_composition` is set up to produce a plot for the shallow reefs, since there are various levels at which the data is defined. These can be identified and then set up so that the function works for other compositions as well. At a regional level above sites, benthic composition data is often not attributed to depths. This can lead to errors if using `plot_annual_composition` directly.
@@ -58,7 +63,7 @@ ggplot2::ggsave(filename = file.path("figures", "Koror_comp.png"),
 
 <figure style="text-align: center">
   <img src="figures/Koror_comp.png" width="70%">
-  <figcaption>Figure 1. Example barchart showing the composition of benthic groups in the Koror subregion of Palau. </figcaption>
+  <figcaption>Figure 2. Example barchart showing the composition of benthic groups in the Koror subregion of Palau. </figcaption>
 </figure>
 
 ## Customising `plot_annual_composition` palettes
@@ -91,7 +96,7 @@ ggplot2::ggsave(filename = file.path("figures", "Koror_comp_cust.png"),
 
 <figure style="text-align: center">
   <img src="figures/Koror_comp_cust.png" width="70%">
-  <figcaption>Figure 2. Example barchart showing the composition of benthic groups in the Koror subregion of Palau with customised colours. </figcaption>
+  <figcaption>Figure 3. Example barchart showing the composition of benthic groups in the Koror subregion of Palau with customised colours. </figcaption>
 </figure>
 
 
@@ -104,7 +109,8 @@ plot_composition_koror <- plot_annual_composition(1874, depth = "none")
 
 list(plot_composition_koror) # Function creates a plot and dataframe
 
- |> |> |> |> |> |> |> |>  |> 
+df_comp_koror <- 
+  plot_composition_koror$df.sum |> 
   mutate(
     group = case_when(
       group %in% c("hard coral", "soft coral") ~ "coral",
@@ -160,5 +166,5 @@ ggplot2::ggsave(filename = file.path("figures", "Koror_comp_simple.png"),
 
 <figure style="text-align: center">
   <img src="figures/Koror_comp_simp.png" width="70%">
-  <figcaption>Figure 3. Example barchart showing the composition of benthic groups based on custom categories in the Koror subregion of Palau with customised colours. </figcaption>
+  <figcaption>Figure 4. Example custom coded barchart showing the composition of benthic groups based on aggregated categories in the Koror subregion of Palau with customised colours. </figcaption>
 </figure>
