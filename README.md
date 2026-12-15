@@ -13,7 +13,7 @@ and generating figures for quick and easy usage in reporting.
 # ReefCloud Public Summary Dashboard
 
 <figure style="text-align: center">
-<img src="figures/ReefCloud_Public_Dashboard.png" width="90%">
+<img src="vignettes/figures/ReefCloud_Public_Dashboard.png" width="90%">
 <figcaption>
 Figure 1. Public Dashboard Overview when entering reefcloud.ai/dashboard
 </figcaption>
