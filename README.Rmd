@@ -18,24 +18,30 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-A collection of functions to call upon the ReefCloud API to access the ReefCloud Public Dashboard data for generating figures for use in reporting.
+A collection of functions to call upon the ReefCloud API to access the ReefCloud Public Dashboard data for accessing publicly available data and generating figures for quick and easy usage in reporting.
 
+# ReefCloud Public Summary Dashboard
 
-## Installation
+<figure style="text-align: center">
+  <img src="figures/ReefCloud_Public_Dashboard.png" width="90%">
+  <figcaption>Figure 1. Public Dashboard Overview when entering reefcloud.ai/dashboard </figcaption>
+</figure>
 
-You can install the development version of reefcloudreporting from [GitHub](https://github.com/ReefCloud/reefcloudreporting) with:
+The ReefCloud Public Summary Dashboard (Figure 1) provides a quick overview of the publicly available, summarised data from all the ReefCloud projects that have elected to have their summary data set to public. These datasets have undergone an initial check by the ReefCloud team to ensure that the data have their meta-data intact and that there is an appropriate level of quality control.
 
-``` r
-# install.packages("pak")
-pak::pak("ReefCloud/reefcloudreporting")
-```
+Data have been summarised at different tiers, with Tier 2s generally corresponding to country-level, Tier 4s at a administrative boundary-level within a country and Tier 6s at a site-level. Tier names, numbers and levels are important sets of information for accessing the API data and for use with the functions. 
 
-## Guidelines
-These functions and the package (TBD) are designed to be used with ReefCloud data and aims to make the reporting pipeline through data collection and analysis more efficient. There are four major groups of functions and templates designed around different purposes.
+Various other meta-data are also available on the Public Summary Dashboard, including and not limited to Site names, Number of sites, Number of photos, Years surveyed, Latitudes, Longitudes, Project contributors, Local region names. Summarised modelled data are also available, including Hard coral cover, Macroalgae cover, Thermal stress pressure (at regional level), Tropical cyclone pressure (at regional level) and Benthic composition (at site level) as both trends across time and categorised into bins at each year.
 
-### Functions
-These are functions that call upon the ReefCloud API directly, to access data that are made publicly available by the different project owners. Many of these functions use the Tiers defined by reef regions or sites at the most specific level and give aggregated information based on modelled data as compared to raw individual data (https://docs.reefcloud.ai/get-results/public-dashboard). Other functions that use the data from the API functions to create standard plots that are commonly used to in regular reporting for different organisations, made in partnership with these organisations. The idea here is that these functions can be called within the framework of a Quarto markdown file within the *Reporting templates* section to generate a relatively automated skeleton of a report that can then be filled with more information to explain the status and trends. This is designed to speed up reporting with ReefCloud data. Many of these functions are wrapped around the ggplot2 package to make plots and can be created on your own with ggplot as well.
+## Navigating the package
+The reefcloudreporting package has been designed to be used with ReefCloud API data from the public dashboard and aims to make the reporting pipeline through data collection and analysis more efficient. These are structured into the following pages.
 
-### Vignettes
-These are documentation and tutorials designed to guide users into developing the steps or codes necessary to produce common data and figures from the [ReefCloud public dashboard](https://reefcloud.ai/dashboard/). 
+### Reference
+The [Reference](reference/index.html) page provides a short description of all available functions within the package, with links to the documentation behind each of these functions.
+
+### Getting started 
+The [Getting started](reefcloudreporting.html) page provides a quick start guide to using the package, installation and a description of the tutorials.
+
+### Tutorials
+The Tutorials list a series of vignettes to guide users in using the functions. See the [Getting started](reefcloudreporting.html) page for a brief description of each tutorial.
 

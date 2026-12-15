@@ -1,5 +1,5 @@
 ---
-title: "Guideline"
+title: "Getting Started with reefcloudreporting"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting started with reefcloudreporting}
@@ -9,8 +9,6 @@ vignette: >
 
 The ReefCloud reporting R package provides a collection of functions to extract and visualise information from the [ReefCloud Public Dashboard](https://reefcloud.ai/dashboard/) and visualise them.
 
-The tutorials provide code examples and detailed explanations to help users reproduce the visualisations.
-
 ## Setting up
 
 The first step is to install the R package on your local machine by running the following code:
@@ -19,3 +17,26 @@ The first step is to install the R package on your local machine by running the 
 remotes::install_github("ReefCloud/reefcloudreporting")
 ```
 
+## Tutorials
+
+There are several tutorials available for understanding the different functions available within this package. These are designed to guide the users in the basic functioning of the package to generate their own figures for their own reports. Each vignette is a standalone tutorial to understand a series of functions for a specific purpose and users can jump between them as needed. 
+
+### Select areas of interest
+
+The vignette [Select areas of interest](select_area.html) explains how to identify and use Tier IDs to access data from the ReefCloud Public Dashboard.
+
+### Create maps
+
+The vignette [Create maps](maps.html) describes how to extract Tier IDs from a named location and generate a basic map for the locations within an area.
+
+### Explore site cover
+
+The vignette [Explore site cover](sites.html) discusses extracting site-level data from the API functions and generating basic figures to understand site-level benthic cover.
+
+### Explore temporal trends
+
+The vignette [Explore temporal trends](trends.html) describes assessing reef trends in benthic cover through the API functions and graphing these data into basic figures.
+
+### Explore community composition
+
+The vignette [Explore community composition](composition.html) explains how to extract composition data from sites through the ReefCloud API, and then plot these into basic figures. 
